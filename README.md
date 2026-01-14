@@ -1,36 +1,152 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Waitlist SaaS - Générateur de pages d'attente
 
-## Getting Started
+Un mini SaaS permettant de créer et personnaliser des pages de waitlist pour votre produit.
 
-First, run the development server:
+## 🚀 Fonctionnalités
+
+- ✅ **Authentification complète** : Inscription et connexion sécurisées
+- ✅ **Dashboard intuitif** : Gérez toutes vos waitlists depuis un seul endroit
+- ✅ **Personnalisation complète** : Couleurs, logo, contenu personnalisables
+- ✅ **Gestion des abonnés** : Visualisez et exportez vos inscriptions en CSV
+- ✅ **Pages publiques** : URLs personnalisables pour chaque waitlist (`/w/[slug]`)
+- ✅ **Champs personnalisables** : Collectez nom, email, entreprise selon vos besoins
+
+## 🛠️ Technologies
+
+- **Next.js 16** avec App Router
+- **TypeScript** pour la sécurité de type
+- **Prisma** avec SQLite (facilement migrable vers PostgreSQL)
+- **NextAuth.js** pour l'authentification
+- **Tailwind CSS** pour le styling
+- **bcryptjs** pour le hachage des mots de passe
+
+## 📦 Installation
+
+1. Clonez le projet et installez les dépendances :
+
+```bash
+npm install
+```
+
+2. Configurez la base de données :
+
+```bash
+npx prisma migrate dev
+npx prisma generate
+```
+
+3. Configurez les variables d'environnement dans `.env.local` :
+
+```env
+DATABASE_URL="file:./dev.db"
+NEXTAUTH_SECRET="votre-secret-key-changez-en-production"
+NEXTAUTH_URL="http://localhost:3000"
+```
+
+4. Lancez le serveur de développement :
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Structure du projet
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+saas-app/
+├── app/
+│   ├── api/              # Routes API
+│   │   ├── auth/         # Authentification
+│   │   ├── waitlists/    # Gestion des waitlists
+│   │   └── subscribe/    # Inscription publique
+│   ├── dashboard/        # Dashboard utilisateur
+│   ├── login/            # Page de connexion
+│   ├── register/         # Page d'inscription
+│   └── w/[slug]/         # Page publique de waitlist
+├── lib/
+│   ├── auth.ts           # Configuration NextAuth
+│   └── prisma.ts         # Client Prisma
+├── prisma/
+│   └── schema.prisma     # Schéma de base de données
+└── types/
+    └── next-auth.d.ts    # Types TypeScript pour NextAuth
+```
 
-## Learn More
+## 🎯 Utilisation
 
-To learn more about Next.js, take a look at the following resources:
+### Créer un compte
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Allez sur `/register` pour créer un compte
+2. Connectez-vous sur `/login`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Créer une waitlist
 
-## Deploy on Vercel
+1. Dans le dashboard, cliquez sur "Créer une waitlist"
+2. Remplissez les informations :
+   - **Slug** : L'URL de votre page (ex: `ma-super-app`)
+   - **Titre** : Le nom de votre produit
+   - **Headline** : Le titre principal affiché sur la page
+   - **Couleurs** : Personnalisez l'apparence
+   - **Logo** : Ajoutez votre logo (URL)
+   - **Champs** : Choisissez quelles informations collecter
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Votre page sera accessible sur `/w/[votre-slug]`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Gérer les abonnés
+
+1. Dans le dashboard, cliquez sur "Abonnés" pour une waitlist
+2. Visualisez tous les inscrits avec leur position
+3. Exportez la liste en CSV
+
+## 🔐 Sécurité
+
+- Les mots de passe sont hashés avec bcrypt
+- Les routes API sont protégées par authentification
+- Validation des données côté serveur
+- Protection CSRF avec NextAuth
+
+## 🚀 Déploiement
+
+### Variables d'environnement à configurer
+
+```env
+DATABASE_URL="votre-url-de-base-de-donnees"
+NEXTAUTH_SECRET="générez-une-clé-secrète-aléatoire"
+NEXTAUTH_URL="https://votre-domaine.com"
+```
+
+### Migration vers PostgreSQL
+
+Pour utiliser PostgreSQL en production, modifiez `prisma/schema.prisma` :
+
+```prisma
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+```
+
+Puis exécutez :
+
+```bash
+npx prisma migrate deploy
+```
+
+## 📝 Prochaines améliorations possibles
+
+- [ ] Intégration avec des services d'email (SendGrid, Mailchimp)
+- [ ] Analytics et statistiques détaillées
+- [ ] Templates de design prédéfinis
+- [ ] Intégration avec Stripe pour les paiements
+- [ ] API publique pour intégrations tierces
+- [ ] Multi-langues
+- [ ] Notifications par email aux abonnés
+
+## 📄 Licence
+
+MIT
+
+---
+
+**Développé avec ❤️ en Next.js 16**
